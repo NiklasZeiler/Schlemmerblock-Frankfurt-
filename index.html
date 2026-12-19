@@ -9,17 +9,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #c2410c; /* Warm Terracotta */
-      --primary-hover: #9a3412;
-      --accent-amber: #d97706; /* Warm Amber */
-      --bg: #1c1917; /* Warm Stone Dark */
-      --card-bg: #292524; /* Warm Stone Card */
-      --card-border: #44403c;
-      --card-border-hover: #78716c;
-      --text: #fafaf9;
+      --primary: #d4af37; /* Warm Gold */
+      --primary-hover: #c5a028;
+      --accent-amber: #b45309; /* Bronze */
+      --bg: #0c0a09; /* Deep Jet Black */
+      --card-bg: #1c1917; /* Obsidian Card */
+      --card-border: #292524;
+      --card-border-hover: #44403c;
+      --text: #f5f5f4;
       --text-muted: #a8a29e;
-      --accent-green: #15803d; /* Natural Herb Green */
-      --accent-badge: #fbbf24; /* Soft Gold/Amber */
+      --accent-green: #10b981;
+      --accent-badge: #eab308; /* Bright Gold */
     }
 
     * {
@@ -50,9 +50,9 @@
     .badge-tag {
       display: inline-block;
       padding: 6px 14px;
-      background: rgba(194, 65, 12, 0.2);
-      color: #fb923c;
-      border: 1px solid rgba(194, 65, 12, 0.35);
+      background: rgba(212, 175, 55, 0.12);
+      color: #fbbf24;
+      border: 1px solid rgba(212, 175, 55, 0.3);
       border-radius: 9999px;
       font-weight: 700;
       font-size: 0.85rem;
@@ -104,7 +104,7 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #d97706, #f59e0b);
+      background: linear-gradient(90deg, #d4af37, #fbbf24);
       width: 0%;
       transition: width 0.4s ease;
     }
@@ -159,10 +159,10 @@
       gap: 8px;
       padding: 12px 20px;
       background: var(--primary);
-      color: #fff;
+      color: #1c1917;
       border: none;
       border-radius: 12px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.95rem;
       cursor: pointer;
       transition: background 0.2s, transform 0.1s;
@@ -270,9 +270,9 @@
       display: inline-block;
       align-self: flex-start;
       padding: 4px 10px;
-      background: rgba(217, 119, 6, 0.15);
-      color: #fde68a;
-      border: 1px solid rgba(217, 119, 6, 0.25);
+      background: rgba(212, 175, 55, 0.12);
+      color: #fbbf24;
+      border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 600;
@@ -289,7 +289,7 @@
       flex: 1;
       text-align: center;
       padding: 9px 12px;
-      background: #44403c;
+      background: #292524;
       color: #fafaf9;
       text-decoration: none;
       border-radius: 10px;
@@ -303,17 +303,17 @@
     }
 
     .action-link:hover {
-      background: #57534e;
+      background: #44403c;
     }
 
     .action-link.primary {
-      background: rgba(194, 65, 12, 0.25);
-      color: #fb923c;
-      border: 1px solid rgba(194, 65, 12, 0.4);
+      background: rgba(212, 175, 55, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(212, 175, 55, 0.4);
     }
 
     .action-link.primary:hover {
-      background: rgba(194, 65, 12, 0.4);
+      background: rgba(212, 175, 55, 0.3);
     }
 
     /* Modal for Random Picker */
