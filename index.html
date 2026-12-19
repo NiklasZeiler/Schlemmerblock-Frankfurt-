@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schlemmerblock Frankfurt 2026/2027 🍽️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #f97316;
+      --primary-hover: #ea580c;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-green: #10b981;
+      --accent-badge: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 80px 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--primary);
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    /* Progress stats */
+    .progress-bar-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #334155;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* Controls: Search, Filter, Dice */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    select.filter-select {
+      flex: 1;
+      min-width: 160px;
+      padding: 12px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    button.btn-dice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button.btn-dice:hover {
+      background: var(--primary-hover);
+    }
+
+    button.btn-dice:active {
+      transform: scale(0.97);
+    }
+
+    /* Restaurant Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s, opacity 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #475569;
+    }
+
+    .card.visited {
+      background: rgba(16, 185, 129, 0.05);
+      border-color: rgba(16, 185, 129, 0.4);
+      opacity: 0.75;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .checkbox-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--card-border);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      transition: all 0.2s;
+    }
+
+    .checkbox-btn:checked {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .checkbox-btn:checked::after {
+      content: '✓';
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .card-title-group {
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .card.visited .card-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .card-location {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cuisine-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 10px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-badge);
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .action-link {
+      flex: 1;
+      text-align: center;
+      padding: 9px 12px;
+      background: #334155;
+      color: #f8fafc;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .action-link:hover {
+      background: #475569;
+    }
+
+    .action-link.primary {
+      background: rgba(249, 115, 22, 0.15);
+      color: var(--primary);
+    }
+
+    .action-link.primary:hover {
+      background: rgba(249, 115, 22, 0.25);
+    }
+
+    /* Modal for Random Picker */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-icon {
+      font-size: 3rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .modal-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-close {
+      background: #334155;
+      color: #fff;
+    }
+
+    .btn-reroll {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.7rem; }
+      .filter-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-tag">Gutscheinbuch 2026 / 2027</div>
+      <h1>Schlemmerblock Frankfurt</h1>
+      <p class="subtitle">46 handverlesene Restaurants & Cafés zum Entdecken und Abhaken</p>
+      
+      <div class="progress-bar-container">
+        <div class="progress-header">
+          <span>Besuchte Restaurants</span>
+          <span id="progress-text">0 / 46 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input 
+        type="text" 
+        id="search" 
+        class="search-box" 
+        placeholder="🔍 Restaurant, Küche oder Stadtteil suchen..." 
+      />
+      <div class="filter-row">
+        <select id="ort-filter" class="filter-select">
+          <option value="all">Alle Stadtteile & Orte</option>
+        </select>
+        <select id="cuisine-filter" class="filter-select">
+          <option value="all">Alle Küchen / Stile</option>
+        </select>
+        <button id="btn-random" class="btn-dice">
+          🎲 Wo essen wir heute?
+        </button>
+      </div>
+    </div>
+
+    <div id="grid" class="grid">
+      <!-- Cards rendered via JS -->
+    </div>
+  </div>
+
+  <!-- Random Picker Modal -->
+  <div id="modal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon">🎲</div>
+      <div class="badge-tag" id="modal-cuisine">Küche</div>
+      <h3 class="modal-title" id="modal-name">Restaurant Name</h3>
+      <p class="modal-subtitle" id="modal-ort">📍 Stadtteil</p>
+      <div class="modal-buttons">
+        <button id="btn-modal-close" class="modal-btn btn-close">Schließen</button>
+        <button id="btn-modal-reroll" class="modal-btn btn-reroll">Nochmal würfeln</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Embedded pure restaurant database
+    const RESTAURANTS = [
+      { id: "43b4f8e505", name: "MoschMosch Goetheplatz", ort: "Innenstadt", plz: "60311", menu: "https://www.moschmosch.com/speisekarte22.php", cuisine: "Japanisch / Asiatisch" },
+      { id: "43b4f8e506", name: "THE DRAGON’S", ort: "Altstadt", plz: "60311", menu: "https://thedragonscity.de/menue", cuisine: "Japanisch / Asiatisch" },
+      { id: "43b4f8e507", name: "Dulce Chocolate Ice Cream", ort: "Innenstadt", plz: "60313", menu: "", cuisine: "Café & Eis" },
+      { id: "43b4f8e508", name: "Longobardi's", ort: "Ostend", plz: "60314", menu: "", cuisine: "Italienisch" },
+      { id: "43b4f8e509", name: "Pizza Hut Ostend", ort: "Ostend", plz: "60316", menu: "https://pizzahut.de/de/menu.html", cuisine: "Italienisch" },
+      { id: "43b4f8e510", name: "Chichilas Tex Mex", ort: "Nordend-West", plz: "60318", menu: "", cuisine: "Mexikanisch" },
+      { id: "43b4f8e511", name: "THE DRAGON’S Nordend", ort: "Nordend-West", plz: "60318", menu: "https://thedragonrestaurant.de/menue", cuisine: "Japanisch / Asiatisch" },
+      { id: "43b4f8e512", name: "Pizza Hut Westend", ort: "Westend-Nord", plz: "60320", menu: "", cuisine: "Italienisch" },
+      { id: "43b4f8e513", name: "MoschMosch Europaviertel", ort: "Gallus", plz: "60327", menu: "https://www.moschmosch.com/speisekarte22.php", cuisine: "Japanisch / Asiatisch" },
+      { id: "43b4f8e514", name: "Sebeta Afrikanischer Genuss", ort: "Gutleutviertel", plz: "60327", menu: "", cuisine: "Afrikanisch" },
+      { id: "43b4f8e515", name: "Ceder Lebanese urban eatery", ort: "Bahnhofsviertel", plz: "60329", menu: "", cuisine: "Libanesisch" },
+      { id: "43b4f8e516", name: "Du Liban - Libanesisches Restaurant", ort: "Innenstadt", plz: "60329", menu: "", cuisine: "Libanesisch" },
+      { id: "43b4f8e517", name: "Mercure Hotel Kaiserhof Restaurant", ort: "Bahnhofsviertel", plz: "60329", menu: "", cuisine: "Restaurant" },
+      { id: "43b4f8e518", name: "MoschMosch Baseler Arkaden", ort: "Gutleutviertel", plz: "60329", menu: "https://www.moschmosch.com/speisekarte22.php", cuisine: "Japanisch / Asiatisch" },
+      { id: "43b4f8e519", name: "Restaurant Francis im Holiday Inn", ort: "Bahnhofsviertel", plz: "60329", menu: "https://www.holidayinn.com/hotels/de/de/frankfurt/fraao/hoteldetail", cuisine: "Restaurant" },
+      { id: "43b4f8e520", name: "Restaurant Schloßblick", ort: "Fechenheim", plz: "60386", menu: "", cuisine: "Deutsche Küche" },
+      { id: "43b4f8e521", name: "Tandoori Garden", ort: "Bergen-Enkheim", plz: "60388", menu: "", cuisine: "Indisch" },
+      { id: "43b4f8e522", name: "Tandoori Restaurant Ganesha", ort: "Bornheim", plz: "60389", menu: "", cuisine: "Indisch" },
+      { id: "43b4f8e523", name: "Indigo Indisches Restaurant", ort: "Eckenheim", plz: "60435", menu: "", cuisine: "Indisch" },
+      { id: "43b4f8e524", name: "IKEA Schwedenrestaurant", ort: "Nieder-Eschbach", plz: "60437", menu: "", cuisine: "Restaurant" },
+      { id: "43b4f8e525", name: "Pizza Hut Nordwestzentrum", ort: "Heddernheim", plz: "60439", menu: "", cuisine: "Italienisch" },
+      { id: "43b4f8e526", name: "Hama Sushi", ort: "Bockenheim", plz: "60486", menu: "", cuisine: "Japanisch / Asiatisch" },
+      { id: "43b4f8e527", name: "KULAYAN Nepali Cuisine", ort: "Bockenheim", plz: "60486", menu: "", cuisine: "Nepalesisch" },
+      { id: "43b4f8e528", name: "Erta Ale Restaurant", ort: "Bockenheim", plz: "60487", menu: "", cuisine: "Afrikanisch" },
+      { id: "43b4f8e529", name: "Ristorante Pizzeria Da Severino", ort: "Bockenheim", plz: "60487", menu: "", cuisine: "Italienisch" },
+      { id: "43b4f8e530", name: "Bombay Palace Indian Restaurant", ort: "Praunheim", plz: "60488", menu: "", cuisine: "Indisch" },
+      { id: "43b4f8e531", name: "Lion of Punjab", ort: "Sachsenhausen", plz: "60594", menu: "", cuisine: "Indisch" },
+      { id: "43b4f8e532", name: "Mommona African Restaurant", ort: "Sachsenhausen", plz: "60594", menu: "", cuisine: "Afrikanisch" },
+      { id: "43b4f8e533", name: "Down Under", ort: "Sachsenhausen", plz: "60594", menu: "", cuisine: "Restaurant" },
+      { id: "43b4f8e534", name: "Restaurant Soho Tokyo", ort: "Sachsenhausen", plz: "60594", menu: "", cuisine: "Japanisch / Asiatisch" },
+      { id: "43b4f8e535", name: "Hessenschmaus", ort: "Rödelheim", plz: "60489", menu: "", cuisine: "Deutsche Küche" },
+      { id: "43b4f8e536", name: "Café Heller", ort: "Oberursel", plz: "61440", menu: "", cuisine: "Café & Eis" },
+      { id: "43b4f8e537", name: "Clubhaus Una Famiglia", ort: "Bad Vilbel", plz: "61118", menu: "", cuisine: "Italienisch" },
+      { id: "43b4f8e538", name: "Gasthaus Adler", ort: "Friedberg", plz: "61169", menu: "", cuisine: "Deutsche Küche" },
+      { id: "43b4f8e539", name: "Restaurant Palazzo Monte Cristo", ort: "Karben", plz: "61184", menu: "", cuisine: "Italienisch" },
+      { id: "43b4f8e540", name: "Restaurant-Pizzeria Tennisclub Langen", ort: "Langen", plz: "63225", menu: "", cuisine: "Italienisch" },
+      { id: "43b4f8e541", name: "SOUL Tikka", ort: "Offenbach", plz: "63065", menu: "", cuisine: "Indisch" },
+      { id: "43b4f8e542", name: "Jägerhof", ort: "Hanau", plz: "63450", menu: "", cuisine: "Deutsche Küche" },
+      { id: "43b4f8e543", name: "Dolce Casa im Waldeck", ort: "Hanau", plz: "63454", menu: "", cuisine: "Italienisch" },
+      { id: "43b4f8e544", name: "Gaststätte & Biergarten 'Damals'", ort: "Hanau", plz: "63457", menu: "", cuisine: "Deutsche Küche" },
+      { id: "43b4f8e545", name: "HOLY MOLY BURGER", ort: "Hanau", plz: "63450", menu: "", cuisine: "Burger" },
+      { id: "43b4f8e546", name: "Midori – Green Fusion Cuisine", ort: "Neu-Isenburg", plz: "63263", menu: "", cuisine: "Japanisch / Asiatisch" },
+      { id: "43b4f8e547", name: "Eiscafé Il Gelato 2000", ort: "Maintal", plz: "63477", menu: "", cuisine: "Café & Eis" },
+      { id: "43b4f8e548", name: "SPICE7 Indisches Restaurant", ort: "Eschborn", plz: "65760", menu: "", cuisine: "Indisch" },
+      { id: "43b4f8e549", name: "Ristorante-Pizzeria Piccolina", ort: "Bad Soden", plz: "65812", menu: "", cuisine: "Italienisch" },
+      { id: "43b4f8e550", name: "NORDSEE", ort: "Sulzbach (MTZ)", plz: "65843", menu: "https://www.nordsee.com", cuisine: "Fisch / Seafood" },
+      { id: "43b4f8e551", name: "Restaurant Zur Pferdetränke", ort: "Kelkheim", plz: "65779", menu: "", cuisine: "Deutsche Küche" },
+      { id: "43b4f8e552", name: "Indian Pepper Indisches Restaurant", ort: "Kelkheim", plz: "65779", menu: "", cuisine: "Indisch" }
+    ];
+
+    // LocalStorage helper
+    const STORAGE_KEY = 'schlemmerblock_visited_restaurants_v1';
+    function getVisited() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function toggleVisited(id) {
+      let visited = getVisited();
+      if (visited.includes(id)) {
+        visited = visited.filter(v => v !== id);
+      } else {
+        visited.push(id);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(visited));
+      updateUI();
+    }
+
+    // Populate Filters
+    const ortSelect = document.getElementById('ort-filter');
+    const cuisineSelect = document.getElementById('cuisine-filter');
+
+    const orte = [...new Set(RESTAURANTS.map(r => r.ort))].sort();
+    orte.forEach(o => {
+      const opt = document.createElement('option');
+      opt.value = o;
+      opt.textContent = o;
+      ortSelect.appendChild(opt);
+    });
+
+    const cuisines = [...new Set(RESTAURANTS.map(r => r.cuisine))].sort();
+    cuisines.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c;
+      opt.textContent = c;
+      cuisineSelect.appendChild(opt);
+    });
+
+    // Filter and Search Logic
+    const searchInput = document.getElementById('search');
+    const grid = document.getElementById('grid');
+
+    function getFilteredRestaurants() {
+      const query = searchInput.value.toLowerCase().trim();
+      const selectedOrt = ortSelect.value;
+      const selectedCuisine = cuisineSelect.value;
+
+      return RESTAURANTS.filter(r => {
+        const matchesQuery = !query || 
+          r.name.toLowerCase().includes(query) || 
+          r.ort.toLowerCase().includes(query) || 
+          r.plz.includes(query) ||
+          r.cuisine.toLowerCase().includes(query);
+
+        const matchesOrt = selectedOrt === 'all' || r.ort === selectedOrt;
+        const matchesCuisine = selectedCuisine === 'all' || r.cuisine === selectedCuisine;
+
+        return matchesQuery && matchesOrt && matchesCuisine;
+      });
+    }
+
+    function updateUI() {
+      const visited = getVisited();
+      const items = getFilteredRestaurants();
+
+      // Progress bar
+      const visitedCount = RESTAURANTS.filter(r => visited.includes(r.id)).length;
+      const totalCount = RESTAURANTS.length;
+      const percent = Math.round((visitedCount / totalCount) * 100);
+
+      document.getElementById('progress-text').textContent = `${visitedCount} / ${totalCount} (${percent}%)`;
+      document.getElementById('progress-fill').style.width = `${percent}%`;
+
+      // Render cards
+      grid.innerHTML = '';
+      if (items.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px;">Keine passenden Restaurants gefunden.</p>`;
+        return;
+      }
+
+      items.forEach(r => {
+        const isVisited = visited.includes(r.id);
+        const card = document.createElement('div');
+        card.className = `card ${isVisited ? 'visited' : ''}`;
+
+        const mapsQuery = encodeURIComponent(`${r.name} ${r.plz} ${r.ort}`);
+        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+
+        const menuBtn = r.menu 
+          ? `<a href="${r.menu}" target="_blank" rel="noopener" class="action-link primary">📜 Speisekarte</a>`
+          : `<a href="https://www.google.com/search?q=${encodeURIComponent(r.name + ' ' + r.ort + ' Speisekarte')}" target="_blank" rel="noopener" class="action-link">🔍 Speisekarte suchen</a>`;
+
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <input 
+                type="checkbox" 
+                class="checkbox-btn" 
+                ${isVisited ? 'checked' : ''} 
+                title="Als besucht markieren"
+                data-id="${r.id}"
+              />
+              <div class="card-title-group">
+                <div class="card-title">${r.name}</div>
+                <div class="card-location">📍 ${r.plz} Frankfurt / ${r.ort}</div>
+              </div>
+            </div>
+            <div class="cuisine-tag">${r.cuisine}</div>
+          </div>
+          <div class="card-actions">
+            ${menuBtn}
+            <a href="${mapsUrl}" target="_blank" rel="noopener" class="action-link">🗺️ Maps</a>
+          </div>
+        `;
+
+        card.querySelector('.checkbox-btn').addEventListener('change', () => {
+          toggleVisited(r.id);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    searchInput.addEventListener('input', updateUI);
+    ortSelect.addEventListener('change', updateUI);
+    cuisineSelect.addEventListener('change', updateUI);
+
+    // Random Restaurant Picker (Modal)
+    const modal = document.getElementById('modal');
+    const modalName = document.getElementById('modal-name');
+    const modalOrt = document.getElementById('modal-ort');
+    const modalCuisine = document.getElementById('modal-cuisine');
+
+    function rollRandom() {
+      const visited = getVisited();
+      // Prefer unvisited restaurants, fallback to all filtered
+      const filtered = getFilteredRestaurants();
+      const pool = filtered.filter(r => !visited.includes(r.id));
+      const finalPool = pool.length > 0 ? pool : filtered;
+
+      if (finalPool.length === 0) return;
+
+      const random = finalPool[Math.floor(Math.random() * finalPool.length)];
+      modalName.textContent = random.name;
+      modalOrt.textContent = `📍 ${random.plz} ${random.ort}`;
+      modalCuisine.textContent = random.cuisine;
+      modal.classList.add('active');
+    }
+
+    document.getElementById('btn-random').addEventListener('click', rollRandom);
+    document.getElementById('btn-modal-reroll').addEventListener('click', rollRandom);
+    document.getElementById('btn-modal-close').addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+
+    // Initial render
+    updateUI();
+  </script>
+</body>
+</html>
