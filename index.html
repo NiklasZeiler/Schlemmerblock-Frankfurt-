@@ -8,17 +8,105 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0284c7; /* Sky / Ocean Blue */
+    /* Theme Palettes */
+    :root, [data-theme="dark-gold"] {
+      --primary: #d4af37;
+      --primary-hover: #c5a028;
+      --primary-text: #1c1917;
+      --bg: #0c0a09;
+      --card-bg: #1c1917;
+      --card-border: #292524;
+      --card-border-hover: #44403c;
+      --text: #f5f5f4;
+      --text-muted: #a8a29e;
+      --accent-green: #10b981;
+      --accent-badge-bg: rgba(212, 175, 55, 0.12);
+      --accent-badge-text: #fbbf24;
+      --accent-badge-border: rgba(212, 175, 55, 0.25);
+      --action-btn-bg: #292524;
+      --action-btn-text: #fafaf9;
+      --action-btn-hover: #44403c;
+      --visited-bg: rgba(16, 185, 129, 0.05);
+      --visited-border: rgba(16, 185, 129, 0.35);
+      --input-bg: #1c1917;
+      --progress-track: #292524;
+      --progress-fill: linear-gradient(90deg, #d4af37, #fbbf24);
+      --card-shadow: none;
+    }
+
+    [data-theme="warm-terracotta"] {
+      --primary: #c2410c;
+      --primary-hover: #9a3412;
+      --primary-text: #ffffff;
+      --bg: #1c1917;
+      --card-bg: #292524;
+      --card-border: #44403c;
+      --card-border-hover: #78716c;
+      --text: #fafaf9;
+      --text-muted: #a8a29e;
+      --accent-green: #15803d;
+      --accent-badge-bg: rgba(217, 119, 6, 0.15);
+      --accent-badge-text: #fde68a;
+      --accent-badge-border: rgba(217, 119, 6, 0.25);
+      --action-btn-bg: #44403c;
+      --action-btn-text: #fafaf9;
+      --action-btn-hover: #57534e;
+      --visited-bg: rgba(21, 128, 61, 0.08);
+      --visited-border: rgba(21, 128, 61, 0.4);
+      --input-bg: #292524;
+      --progress-track: #44403c;
+      --progress-fill: linear-gradient(90deg, #d97706, #f59e0b);
+      --card-shadow: none;
+    }
+
+    [data-theme="forest-sage"] {
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-text: #0f1c15;
+      --bg: #0f1c15;
+      --card-bg: #162a20;
+      --card-border: #234333;
+      --card-border-hover: #34d399;
+      --text: #fdfbf7;
+      --text-muted: #93b1a2;
+      --accent-green: #10b981;
+      --accent-badge-bg: rgba(16, 185, 129, 0.12);
+      --accent-badge-text: #6ee7b7;
+      --accent-badge-border: rgba(16, 185, 129, 0.25);
+      --action-btn-bg: #234333;
+      --action-btn-text: #fdfbf7;
+      --action-btn-hover: #2f5642;
+      --visited-bg: rgba(16, 185, 129, 0.06);
+      --visited-border: rgba(16, 185, 129, 0.4);
+      --input-bg: #162a20;
+      --progress-track: #234333;
+      --progress-fill: linear-gradient(90deg, #10b981, #34d399);
+      --card-shadow: none;
+    }
+
+    [data-theme="clean-light"] {
+      --primary: #0284c7;
       --primary-hover: #0369a1;
-      --bg: #f8fafc; /* Crisp Clean Light Slate */
-      --card-bg: #ffffff; /* Pure White Card */
+      --primary-text: #ffffff;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
       --card-border: #e2e8f0;
       --card-border-hover: #cbd5e1;
-      --text: #0f172a; /* Slate 900 for sharp contrast */
-      --text-muted: #64748b; /* Slate 500 */
-      --accent-green: #10b981; /* Fresh Mint */
-      --accent-badge: #0284c7; /* Blue Accent */
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --accent-green: #10b981;
+      --accent-badge-bg: #f1f5f9;
+      --accent-badge-text: #475569;
+      --accent-badge-border: #e2e8f0;
+      --action-btn-bg: #f1f5f9;
+      --action-btn-text: #334155;
+      --action-btn-hover: #e2e8f0;
+      --visited-bg: #f0fdf4;
+      --visited-border: #86efac;
+      --input-bg: #ffffff;
+      --progress-track: #e2e8f0;
+      --progress-fill: linear-gradient(90deg, #0284c7, #38bdf8);
+      --card-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
 
     * {
@@ -33,11 +121,39 @@
       color: var(--text);
       min-height: 100vh;
       padding: 24px 16px 80px 16px;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     .container {
       max-width: 900px;
       margin: 0 auto;
+    }
+
+    /* Top Bar with Theme Switcher */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .theme-select-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .theme-select {
+      padding: 6px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
     }
 
     /* Header */
@@ -49,9 +165,9 @@
     .badge-tag {
       display: inline-block;
       padding: 6px 14px;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
+      background: var(--accent-badge-bg);
+      color: var(--accent-badge-text);
+      border: 1px solid var(--accent-badge-border);
       border-radius: 9999px;
       font-weight: 700;
       font-size: 0.85rem;
@@ -75,7 +191,7 @@
 
     /* Progress stats */
     .progress-bar-container {
-      background: #ffffff;
+      background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 16px 20px;
@@ -83,20 +199,28 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      box-shadow: var(--card-shadow);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+      font-weight: 600;
     }
 
     .progress-track {
       width: 100%;
       height: 10px;
-      background: #e2e8f0;
+      background: var(--progress-track);
       border-radius: 9999px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      background: var(--progress-fill);
       width: 0%;
       transition: width 0.4s ease;
     }
@@ -150,8 +274,8 @@
       justify-content: center;
       gap: 8px;
       padding: 12px 20px;
-      background: #0284c7;
-      color: #ffffff;
+      background: var(--primary);
+      color: var(--primary-text);
       border: none;
       border-radius: 12px;
       font-weight: 800;
@@ -161,7 +285,7 @@
     }
 
     button.btn-dice:hover {
-      background: #0369a1;
+      background: var(--primary-hover);
     }
 
     button.btn-dice:active {
@@ -185,18 +309,17 @@
       justify-content: space-between;
       position: relative;
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      box-shadow: var(--card-shadow);
     }
 
     .card:hover {
       transform: translateY(-2px);
-      border-color: #cbd5e1;
-      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.08);
+      border-color: var(--card-border-hover);
     }
 
     .card.visited {
-      background: #f0fdf4;
-      border-color: #86efac;
+      background: var(--visited-bg);
+      border-color: var(--visited-border);
       opacity: 0.85;
     }
 
@@ -264,9 +387,9 @@
       display: inline-block;
       align-self: flex-start;
       padding: 4px 10px;
-      background: #f1f5f9;
-      color: #475569;
-      border: 1px solid #e2e8f0;
+      background: var(--accent-badge-bg);
+      color: var(--accent-badge-text);
+      border: 1px solid var(--accent-badge-border);
       border-radius: 8px;
       font-size: 0.78rem;
       font-weight: 600;
@@ -283,10 +406,10 @@
       flex: 1;
       text-align: center;
       padding: 9px 12px;
-      background: #f1f5f9;
-      color: #334155;
+      background: var(--action-btn-bg);
+      color: var(--action-btn-text);
       text-decoration: none;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--card-border);
       border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 600;
@@ -298,17 +421,17 @@
     }
 
     .action-link:hover {
-      background: #e2e8f0;
+      background: var(--action-btn-hover);
     }
 
     .action-link.primary {
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
+      background: var(--accent-badge-bg);
+      color: var(--accent-badge-text);
+      border: 1px solid var(--accent-badge-border);
     }
 
     .action-link.primary:hover {
-      background: #bae6fd;
+      filter: brightness(1.15);
     }
 
     /* Modal for Random Picker */
@@ -401,6 +524,16 @@
 </head>
 <body>
   <div class="container">
+    <div class="top-bar">
+      <span class="theme-select-label">🎨 Design:</span>
+      <select id="theme-switcher" class="theme-select">
+        <option value="dark-gold">✨ Edel & Dark</option>
+        <option value="warm-terracotta">🍷 Warm & Genuss</option>
+        <option value="forest-sage">🌿 Waldgrün & Salbei</option>
+        <option value="clean-light">☀️ Modern & Clean</option>
+      </select>
+    </div>
+
     <header>
       <div class="badge-tag">Gutscheinbuch 2026 / 2027</div>
       <h1>Schlemmerblock Frankfurt</h1>
@@ -511,6 +644,20 @@
 
     // LocalStorage helper
     const STORAGE_KEY = 'schlemmerblock_visited_restaurants_v1';
+    const THEME_KEY = 'schlemmerblock_theme_v1';
+
+    // Theme handling
+    const themeSwitcher = document.getElementById('theme-switcher');
+    const savedTheme = localStorage.getItem(THEME_KEY) || 'dark-gold';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeSwitcher.value = savedTheme;
+
+    themeSwitcher.addEventListener('change', (e) => {
+      const newTheme = e.target.value;
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem(THEME_KEY, newTheme);
+    });
+
     function getVisited() {
       try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
